@@ -30,7 +30,7 @@ class CloudflareDriver implements ScreenshotDriver
     {
         $requestBody = $this->buildRequestBody($input, $isHtml, $options);
 
-        $response = Http::withToken($this->apiToken)
+        $response = Http::timeout(60)->withToken($this->apiToken)
             ->post($this->endpoint(), $requestBody);
 
         if (! $response->successful()) {
